@@ -1,0 +1,149 @@
+= Advent of Code Solutions
+:toc:
+:toc-placement!:
+
+toc::[]
+
+== Overview
+
+This repository contains solutions for Advent of Code puzzles, structured with a reusable framework for solving daily challenges.
+
+== Project Structure
+
+[source]
+----
+src/
+├── index.ts           # Main entry point for running puzzles
+├── runner.ts          # Generic puzzle runner framework
+├── 01/
+│   ├── solver.ts      # Day 1 solution logic
+│   ├── index.ts       # Day 1 standalone runner
+│   └── input.txt      # Day 1 puzzle input
+├── 02/
+│   ├── solver.ts      # Day 2 solution logic
+│   ├── index.ts       # Day 2 standalone runner
+│   └── input.txt      # Day 2 puzzle input
+└── ...
+----
+
+== Running Solutions
+
+=== Run a specific day
+
+[source,bash]
+----
+npm run solve <day>
+----
+
+Examples:
+[source,bash]
+----
+npm run solve 01    # Run day 1
+npm run solve 3     # Run day 3 (auto-pads to 03)
+npm run day 02      # Alternative command
+----
+
+This will run both Part 1 and Part 2 of the specified day's puzzle.
+
+=== Run a day directly
+
+You can also run a specific day's solution directly:
+
+[source,bash]
+----
+node --loader ts-node/esm src/01/index.ts
+----
+
+== Creating a New Day
+
+To add a solution for a new day:
+
+. Create a new directory: `src/<day>/`
+. Add your puzzle input: `src/<day>/input.txt`
+. Create a solver file: `src/<day>/solver.ts`
+. Create an index file: `src/<day>/index.ts`
+
+=== Solver Template
+
+[source,typescript]
+----
+import { PuzzleSolver } from '../runner.js';
+
+type Input = string[]; // Define your input type
+
+export const solver: PuzzleSolver<Input, number> = {
+  parseInput: (text) => {
+    // Parse raw input text into your desired format
+    return text.split(/\r?\n/).filter(line => line.trim() !== '');
+  },
+  
+  solve: (input, part = 2) => {
+    if (part === 1) {
+      // Implement Part 1 solution
+      return 0;
+    } else {
+      // Implement Part 2 solution
+      return 0;
+    }
+  }
+};
+----
+
+=== Index Template
+
+[source,typescript]
+----
+import { runPuzzle } from '../runner.js';
+import { solver } from './solver.js';
+
+console.log("Part 1:", runPuzzle('<day>', solver, 1));
+console.log("Part 2:", runPuzzle('<day>', solver, 2));
+----
+
+== Framework API
+
+=== PuzzleSolver Interface
+
+[source,typescript]
+----
+interface PuzzleSolver<TInput, TResult> {
+  parseInput: (rawInput: string) => TInput;
+  solve: (input: TInput, part?: 1 | 2) => TResult;
+}
+----
+
+* `parseInput`: Transforms raw input text into a structured format
+* `solve`: Contains the solution logic for both parts
+  ** `input`: Parsed input data
+  ** `part`: Optional parameter (1 or 2), defaults to 2
+
+=== runPuzzle Function
+
+[source,typescript]
+----
+runPuzzle<TInput, TResult>(
+  day: string,
+  solver: PuzzleSolver<TInput, TResult>,
+  part: 1 | 2 = 2
+): TResult
+----
+
+* `day`: Day number (e.g., '01', '02')
+* `solver`: Solver implementation
+* `part`: Which part to run (defaults to 2)
+
+== Testing
+
+Run tests with:
+
+[source,bash]
+----
+npm test
+----
+
+== Technology Stack
+
+* *TypeScript* - Type-safe development
+* *Node.js* - Runtime environment
+* *ts-node* - TypeScript execution
+* *Jest* - Testing framework
